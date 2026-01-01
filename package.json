@@ -1,0 +1,45 @@
+{
+  "private": true,
+  "author": "unnkoel <unnkoel@gmail.com>",
+  "scripts": {
+    "build": "npm run validate:architecture && max build",
+    "build:all-apps": "npm run build:app-a && npm run build:app-b",
+    "build:app-a": "npm run validate:architecture && UMI_ENV=app-a max build",
+    "build:app-b": "npm run validate:architecture && UMI_ENV=app-b max build",
+    "dev:app-a": "UMI_ENV=app-a max dev",
+    "dev:app-b": "UMI_ENV=app-b max dev",
+    "format": "prettier --cache --write .",
+    "postinstall": "max setup",
+    "lint": "eslint src/ --ext .ts,.tsx",
+    "lint:fix": "eslint src/ --ext .ts,.tsx --fix",
+    "prepare": "husky",
+    "setup": "max setup",
+    "start": "npm run dev",
+    "test": "jest",
+    "test:deployment": "node scripts/test-independent-deployment.js",
+    "validate:architecture": "node scripts/validate-architecture.js",
+    "validate:deployment": "node scripts/validate-deployment.js"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.0.1",
+    "@ant-design/pro-components": "^2.4.4",
+    "@sentry/browser": "^10.32.1",
+    "@umijs/max": "^4.6.14",
+    "antd": "^5.4.0",
+    "logrocket": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/react": "^18.0.33",
+    "@types/react-dom": "^18.0.11",
+    "fast-check": "^4.5.2",
+    "husky": "^9",
+    "jest": "^30.2.0",
+    "lint-staged": "^13.2.0",
+    "prettier": "^2.8.7",
+    "prettier-plugin-organize-imports": "^3.2.2",
+    "prettier-plugin-packagejson": "^2.4.3",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.0.3"
+  }
+}
